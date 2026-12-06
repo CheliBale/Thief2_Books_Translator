@@ -4,7 +4,7 @@ import re
 import sys
 
 
-BASE_DIR = Path(sys.executable).resolve().parent if getattr(sys, 'frozen', False) else Path(__file__).resolve().parent
+BASE_DIR = Path(sys.argv[0]).resolve().parent if "__compiled__" in globals() else Path(__file__).resolve().parent
 OUTPUT_FILE = BASE_DIR / "All.html"
 
 PAGE_PATTERN = re.compile(
@@ -28,40 +28,28 @@ def escape_text(text):
     return html.escape(text, quote=False)
 
 
+
 def convert_content(content):
-    result = []
-    position = 0
+    pages = []
 
     for match in PAGE_PATTERN.finditer(content):
-        before = content[position:match.start()]
+        text = match.group(2)
 
-        result.extend(
-            f"<p>{escape_text(line)}</p>"
-            for line in before.splitlines()
-        )
+        # Сохраняем исходный текст страницы
+        pages.append(text)
 
-        prefix, text, closing_quote = match.groups()
+    # Объединяем все страницы документа
+    combined_text = " ".join(pages)
 
-        result.append(
-            '<p><span translate="no">'
-            + escape_text(prefix)
-            + '</span>'
-            + escape_text(text)
-            + '<span translate="no">'
-            + escape_text(closing_quote)
-            + '</span></p>'
-        )
-
-        position = match.end()
-
-    remaining = content[position:]
-
-    result.extend(
-        f"<p>{escape_text(line)}</p>"
-        for line in remaining.splitlines()
-    )
+    # Формируем единственный Page_0
+    result = [
+        '<p><span translate="no">Page_0: "</span>'
+        + escape_text(combined_text)
+        + '<span translate="no">"</span></p>'
+    ]
 
     return result
+
 
 
 def main():
