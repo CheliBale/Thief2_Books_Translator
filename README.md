@@ -17,9 +17,11 @@ Postconditions
    You may see subfolders for different languages; select the one that matches your game's language
    (If you only see ".str" files, proceed directly to step 2).
 
-2) Place both programs "Program_1", "Program_2" and the "config.ini" file in the same directory as the ".str" files.
+2) Place both programs "Program_1", "Program_2", "Program_3" and the "config.ini" file in the same directory as the ".str" files.
 
 3) Read the instructions for "Program_1" and "Program_2" before running them.
+
+4) "Program_3" not required. It is only needed if fonts are not displaying correctly. 
 
 
 Program_1
@@ -46,3 +48,8 @@ I have set it to 110 as a reasonably balanced value.)
 2) A folder named "Result" will be created, containing .str files with the translated text.
 
 3) Copy these .str files and paste them into the original location, overwriting the existing files.
+
+
+Program_3
+
+(This program is optional) If fonts do not display correctly, place this program in the "mission folder/books" directory and run it (this will remove the fan-mission fonts, allowing the current fonts to display as they should).
