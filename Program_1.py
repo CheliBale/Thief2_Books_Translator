@@ -35,13 +35,10 @@ def convert_content(content):
     for match in PAGE_PATTERN.finditer(content):
         text = match.group(2)
 
-        # Сохраняем исходный текст страницы
         pages.append(text)
 
-    # Объединяем все страницы документа
     combined_text = " ".join(pages)
 
-    # Формируем единственный Page_0
     result = [
         '<p><span translate="no">Page_0: "</span>'
         + escape_text(combined_text)
